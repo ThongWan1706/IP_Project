@@ -828,6 +828,9 @@ public void NextDialogue()
             return;
         }
 
+        // If this finishes the day, go back to the level page instead (and unlock the next day).
+        sceneName = LevelProgress.Redirect(sceneName);
+
         StartCoroutine(FadeToScene(sceneName));
     }
 
