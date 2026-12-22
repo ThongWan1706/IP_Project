@@ -3,9 +3,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// Put ONE of these in each day scene (Day1, Day2, Day3...).
-// When any car hits the player, the screen fades to black, the safety
-// message is shown, and the day's starting scene is loaded again.
 public class PlayerHitByCarManager : MonoBehaviour
 {
     public static PlayerHitByCarManager Instance { get; private set; }
@@ -46,7 +43,6 @@ public class PlayerHitByCarManager : MonoBehaviour
     {
         Instance = this;
 
-        // Make sure the hit sound can never play on scene start.
         if (hitAudioSource != null)
         {
             hitAudioSource.playOnAwake = false;
@@ -59,7 +55,6 @@ public class PlayerHitByCarManager : MonoBehaviour
 
         if (blackScreen != null)
         {
-            // Keep the blackout above the HUD and other UI.
             Canvas canvas = blackScreen.GetComponentInParent<Canvas>(true);
             if (canvas != null)
             {
@@ -80,7 +75,6 @@ public class PlayerHitByCarManager : MonoBehaviour
                 Debug.LogError("PlayerHitByCarManager: Could not find the player. Assign it in the Inspector.");
         }
 
-        // Remember progress at the start of the day so it can be restored.
         if (GameProgressManager.Instance != null)
         {
             savedHazardsAvoided = GameProgressManager.Instance.hazardsAvoided;
@@ -107,6 +101,8 @@ public class PlayerHitByCarManager : MonoBehaviour
             Instance = null;
     }
 
+    public bool SequenceRunning => sequenceStarted;
+
     public bool CanBeHit()
     {
         return !sequenceStarted &&
@@ -114,7 +110,6 @@ public class PlayerHitByCarManager : MonoBehaviour
                Time.time - sceneStartTime >= ignoreHitsAtStartSeconds;
     }
 
-    // Called by CarPlayerDetector.
     public void PlayerHitByCar(GameObject car)
     {
         if (!CanBeHit())
